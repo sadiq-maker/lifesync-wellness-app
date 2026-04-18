@@ -1,0 +1,240 @@
+// Version: 1.0.0
+type Alarm__98740197 =
+  {
+    var alarmTime : Text;
+    createdAt : Timestamp__301639476;
+    id : ItemId__833640393;
+    var snoozedUntil : ?Text;
+    var soundEnabled : Bool;
+    var title : Text;
+    userId : UserId__158757552
+  };
+type Appointment__77617247 =
+  {
+    createdAt : Timestamp__301639476;
+    var date : Text;
+    var doctorName : Text;
+    id : ItemId__833640393;
+    var location : Text;
+    var notes : Text;
+    var time : Text;
+    var title : Text;
+    userId : UserId__158757552
+  };
+type Category__936342486 = {#Health; #Personal; #Study; #Work};
+type ChatMessage__757781413 =
+  {content : Text; id : Nat; role : Text; timestamp : Int};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DoseLog__703306671 =
+  {
+    date : Text;
+    id : ItemId__833640393;
+    loggedAt : Timestamp__301639476;
+    medicineId : ItemId__833640393;
+    var status : {#Missed; #Taken};
+    userId : UserId__158757552
+  };
+type FeatureToggle__356398728 =
+  {
+    description : Text;
+    featureKey : Text;
+    featureName : Text;
+    var isEnabled : Bool;
+    var lastModifiedAt : Timestamp__301639476;
+    var lastModifiedBy : Text
+  };
+type HabitLog__826756311 =
+  {
+    createdAt : Timestamp__301639476;
+    date : Text;
+    habitType : HabitType__653838675;
+    id : ItemId__833640393;
+    userId : UserId__158757552;
+    value : Nat
+  };
+type HabitType__653838675 = {#Exercise; #Meditation; #Sleep; #Water};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type ItemId__833640393 = Nat;
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Medicine__957744280 =
+  {
+    createdAt : Timestamp__301639476;
+    var dosage : Text;
+    var endDate : Text;
+    id : ItemId__833640393;
+    var name : Text;
+    var notes : Text;
+    var startDate : Text;
+    var timesPerDay : Nat;
+    userId : UserId__158757552
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NotificationPrefs__985277937 =
+  {
+    alarmsEnabled : Bool;
+    medicineAlertsEnabled : Bool;
+    remindersEnabled : Bool
+  };
+type NotificationType__338939744 =
+  {
+    #AlarmTriggered;
+    #AppointmentSoon;
+    #MedicineTime;
+    #ReminderTriggered;
+    #TaskDue
+  };
+type Notification__264708741 =
+  {
+    id : ItemId__833640393;
+    var isRead : Bool;
+    message : Text;
+    notifType : NotificationType__338939744;
+    timestamp : Timestamp__301639476;
+    title : Text;
+    userId : UserId__158757552
+  };
+type Priority__270162316 = {#High; #Low; #Medium};
+type Recurrence__76715240 = {#Daily; #Once; #Weekly};
+type Reminder__263366926 =
+  {
+    createdAt : Timestamp__301639476;
+    id : ItemId__833640393;
+    var linkedTaskId : ?ItemId__833640393;
+    var recurrence : Recurrence__76715240;
+    var reminderTime : Text;
+    var title : Text;
+    userId : UserId__158757552
+  };
+type SessionEntry__385307074 =
+  {
+    var lastActivityAt : Int;
+    messages : List__415060402<ChatMessage__757781413>;
+    startedAt : Int;
+    userId : Text
+  };
+type SystemLog__124939631 =
+  {
+    action : Text;
+    details : Text;
+    eventType : Text;
+    id : ItemId__833640393;
+    performedBy : Text;
+    resourceId : Text;
+    resourceType : Text;
+    timestamp : Timestamp__301639476
+  };
+type Task__431803600 =
+  {
+    var category : Category__936342486;
+    var completed : Bool;
+    createdAt : Timestamp__301639476;
+    var description : Text;
+    var dueDate : Text;
+    var dueTime : Text;
+    id : ItemId__833640393;
+    var priority : Priority__270162316;
+    var title : Text;
+    userId : UserId__158757552
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type User__98118558 =
+  {
+    createdAt : Timestamp__301639476;
+    var displayName : Text;
+    var email : Text;
+    id : UserId__158757552;
+    var isActive : Bool;
+    var lastLoginAt : Timestamp__301639476;
+    var notificationPrefs : NotificationPrefs__985277937;
+    var passwordHash : Text
+  };
+actor {
+  stable GROQ_API_KEY : Text;
+  stable GROQ_ENDPOINT : Text;
+  stable GROQ_MODEL : Text;
+  stable SYSTEM_PROMPT : Text;
+  stable alarms :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Alarm__98740197]];
+      var elementIndex : Nat__490723111
+    };
+  stable appointments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Appointment__77617247]];
+      var elementIndex : Nat__490723111
+    };
+  stable doseLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DoseLog__703306671]];
+      var elementIndex : Nat__490723111
+    };
+  stable featureToggles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FeatureToggle__356398728]];
+      var elementIndex : Nat__490723111
+    };
+  stable habitLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HabitLog__826756311]];
+      var elementIndex : Nat__490723111
+    };
+  stable medicines :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Medicine__957744280]];
+      var elementIndex : Nat__490723111
+    };
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__264708741]];
+      var elementIndex : Nat__490723111
+    };
+  stable reminders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Reminder__263366926]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessions :
+    {
+      var root : Node__46230540<Text, SessionEntry__385307074>;
+      var size : Nat__490723111
+    };
+  stable systemLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SystemLog__124939631]];
+      var elementIndex : Nat__490723111
+    };
+  stable tasks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Task__431803600]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__98118558]];
+      var elementIndex : Nat__490723111
+    }
+};

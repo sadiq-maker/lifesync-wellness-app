@@ -1,0 +1,297 @@
+type UserPublic = 
+ record {
+   createdAt: Timestamp;
+   displayName: text;
+   email: text;
+   id: UserId;
+   isActive: bool;
+   isAdmin: bool;
+   lastLoginAt: Timestamp;
+   notificationPrefs: NotificationPrefs;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TaskPublic = 
+ record {
+   category: Category;
+   completed: bool;
+   createdAt: Timestamp;
+   description: text;
+   dueDate: text;
+   dueTime: text;
+   id: ItemId;
+   priority: Priority;
+   title: text;
+   userId: UserId;
+ };
+type SystemLog = 
+ record {
+   action: text;
+   details: text;
+   eventType: text;
+   id: ItemId;
+   performedBy: text;
+   resourceId: text;
+   resourceType: text;
+   timestamp: Timestamp;
+ };
+type ReminderPublic = 
+ record {
+   createdAt: Timestamp;
+   id: ItemId;
+   linkedTaskId: opt ItemId;
+   recurrence: Recurrence;
+   reminderTime: text;
+   title: text;
+   userId: UserId;
+ };
+type Recurrence = 
+ variant {
+   Daily;
+   Once;
+   Weekly;
+ };
+type Priority = 
+ variant {
+   High;
+   Low;
+   Medium;
+ };
+type PlatformStats = 
+ record {
+   activeUsersToday: nat;
+   habitsLoggedToday: nat;
+   totalAppointments: nat;
+   totalTasks: nat;
+   totalUsers: nat;
+ };
+type NotificationType = 
+ variant {
+   AlarmTriggered;
+   AppointmentSoon;
+   MedicineTime;
+   ReminderTriggered;
+   TaskDue;
+ };
+type NotificationPublic = 
+ record {
+   id: ItemId;
+   isRead: bool;
+   message: text;
+   notifType: NotificationType;
+   timestamp: Timestamp;
+   title: text;
+   userId: UserId;
+ };
+type NotificationPrefs = 
+ record {
+   alarmsEnabled: bool;
+   medicineAlertsEnabled: bool;
+   remindersEnabled: bool;
+ };
+type MedicinePublic = 
+ record {
+   createdAt: Timestamp;
+   dosage: text;
+   endDate: text;
+   id: ItemId;
+   name: text;
+   notes: text;
+   startDate: text;
+   timesPerDay: nat;
+   userId: UserId;
+ };
+type ItemId = nat;
+type HabitType = 
+ variant {
+   Exercise;
+   Meditation;
+   Sleep;
+   Water;
+ };
+type HabitLog = 
+ record {
+   createdAt: Timestamp;
+   date: text;
+   habitType: HabitType;
+   id: ItemId;
+   userId: UserId;
+   value: nat;
+ };
+type FeatureTogglePublic = 
+ record {
+   description: text;
+   featureKey: text;
+   featureName: text;
+   isEnabled: bool;
+   lastModifiedAt: Timestamp;
+   lastModifiedBy: text;
+ };
+type DoseLogPublic = 
+ record {
+   date: text;
+   id: ItemId;
+   loggedAt: Timestamp;
+   medicineId: ItemId;
+   status: variant {
+             Missed;
+             Taken;
+           };
+   userId: UserId;
+ };
+type CreateTaskRequest = 
+ record {
+   category: Category;
+   description: text;
+   dueDate: text;
+   dueTime: text;
+   priority: Priority;
+   title: text;
+ };
+type CreateReminderRequest = 
+ record {
+   linkedTaskId: opt ItemId;
+   recurrence: Recurrence;
+   reminderTime: text;
+   title: text;
+ };
+type CreateMedicineRequest = 
+ record {
+   dosage: text;
+   endDate: text;
+   name: text;
+   notes: text;
+   startDate: text;
+   timesPerDay: nat;
+ };
+type CreateAppointmentRequest = 
+ record {
+   date: text;
+   doctorName: text;
+   location: text;
+   notes: text;
+   time: text;
+   title: text;
+ };
+type CreateAlarmRequest = 
+ record {
+   alarmTime: text;
+   soundEnabled: bool;
+   title: text;
+ };
+type ChatMessage = 
+ record {
+   content: text;
+   id: nat;
+   role: text;
+   timestamp: int;
+ };
+type Category = 
+ variant {
+   Health;
+   Personal;
+   Study;
+   Work;
+ };
+type AppointmentPublic = 
+ record {
+   createdAt: Timestamp;
+   date: text;
+   doctorName: text;
+   id: ItemId;
+   location: text;
+   notes: text;
+   time: text;
+   title: text;
+   userId: UserId;
+ };
+type AlarmPublic = 
+ record {
+   alarmTime: text;
+   createdAt: Timestamp;
+   id: ItemId;
+   snoozedUntil: opt text;
+   soundEnabled: bool;
+   title: text;
+   userId: UserId;
+ };
+service : {
+  adminDeactivateUser: (adminUserId: UserId, userId: UserId) -> (bool);
+  adminFilterLogs: (adminEmail: text, eventType: text) ->
+   (vec SystemLog) query;
+  adminGetAllNotifications: (adminEmail: text, limit: nat) ->
+   (vec NotificationPublic) query;
+  adminGetAllUserReports: (adminEmail: text) ->
+   (vec
+     record {
+       appointmentCount: nat;
+       habitLogCount: nat;
+       notificationCount: nat;
+       reminderCount: nat;
+       taskCount: nat;
+       user: UserPublic;
+     }) query;
+  adminGetFeatureToggles: (adminEmail: text) ->
+   (vec FeatureTogglePublic) query;
+  adminGetPlatformStats: (adminUserId: UserId, today: text) ->
+   (PlatformStats) query;
+  adminGetSystemLogs: (adminEmail: text, limit: nat) -> (vec SystemLog) query;
+  adminGetUserReport: (adminEmail: text, userId: text) ->
+   (record {
+      appointmentCount: nat;
+      habitLogCount: nat;
+      notificationCount: nat;
+      reminderCount: nat;
+      taskCount: nat;
+      user: UserPublic;
+    }) query;
+  adminListUsers: (adminUserId: UserId) -> (vec UserPublic) query;
+  adminReactivateUser: (adminUserId: UserId, userId: UserId) -> (bool);
+  adminSendNotification: (adminEmail: text, targetUserId: text, notifType:
+   text, title: text, message: text) -> (bool);
+  adminSetFeatureToggle: (adminEmail: text, featureKey: text, enabled:
+   bool) -> (bool);
+  changePassword: (oldHash: text, newHash: text) -> (bool);
+  clearChatSession: (sessionId: text) -> (bool);
+  completeTask: (id: ItemId) -> (bool);
+  createAlarm: (req: CreateAlarmRequest) -> (AlarmPublic);
+  createAppointment: (req: CreateAppointmentRequest) -> (AppointmentPublic);
+  createMedicine: (req: CreateMedicineRequest) -> (MedicinePublic);
+  createNotification: (notifType: NotificationType, title: text, message:
+   text) -> (NotificationPublic);
+  createReminder: (req: CreateReminderRequest) -> (ReminderPublic);
+  createTask: (req: CreateTaskRequest) -> (TaskPublic);
+  deleteAlarm: (id: ItemId) -> (bool);
+  deleteReminder: (id: ItemId) -> (bool);
+  deleteTask: (id: ItemId) -> (bool);
+  getChatHistory: (sessionId: text) -> (vec ChatMessage) query;
+  getMyProfile: () -> (opt UserPublic) query;
+  getTodayHabitLogs: (today: text) -> (vec HabitLog) query;
+  getUserByEmail: (email: text) -> (opt UserPublic) query;
+  getWeeklyHabitLogs: (dates: vec text) -> (vec HabitLog) query;
+  isAdmin: (userId: UserId) -> (bool) query;
+  listMyAlarms: () -> (vec AlarmPublic) query;
+  listMyAppointments: () -> (vec AppointmentPublic) query;
+  listMyDoseLogs: () -> (vec DoseLogPublic) query;
+  listMyMedicines: () -> (vec MedicinePublic) query;
+  listMyNotifications: () -> (vec NotificationPublic) query;
+  listMyReminders: () -> (vec ReminderPublic) query;
+  listMyTasks: () -> (vec TaskPublic) query;
+  listPastAppointments: (today: text) -> (vec AppointmentPublic) query;
+  listUpcomingAppointments: (today: text) -> (vec AppointmentPublic) query;
+  logDose: (medicineId: ItemId, status: variant {
+                                          Missed;
+                                          Taken;
+                                        }, date: text) -> (DoseLogPublic);
+  logHabit: (habitType: HabitType, value: nat, date: text) -> (HabitLog);
+  loginUser: (email: text, passwordHash: text) -> (opt UserPublic);
+  markAllNotificationsRead: () -> ();
+  missedDoseCount: () -> (nat) query;
+  register: (email: text, passwordHash: text, displayName: text) -> (bool);
+  sendChatMessage: (sessionId: text, userMessage: text) -> (text);
+  snoozeAlarm: (id: ItemId, newTime: text) -> (bool);
+  startChatSession: () -> (text);
+  unreadNotificationCount: () -> (nat) query;
+  updateDisplayName: (name: text) -> (bool);
+  updateNotificationPrefs: (prefs: NotificationPrefs) -> (bool);
+}

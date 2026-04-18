@@ -1,0 +1,25 @@
+{
+  "overview": "LifeSync is a Smart Routine and Wellness Reminder web app with a premium deep navy/violet/gold theme. It features a full user suite (Dashboard, Tasks, Reminders, Habits, Medicines, Appointments, AI Assistant chatbot, Analytics, Profile) and a complete admin interface, with real-time notifications, role-based access, and smooth micro-animations throughout.",
+  "features": [
+    "Modern micro-animations on all pages (card hover, button press, fade-in stagger)",
+    "Gradient highlights on primary buttons and card headers",
+    "Animated glow focus rings on all form inputs",
+    "Tighter typography hierarchy and consistent spacing grid",
+    "Single FAB chat button with pulse notification dot",
+    "Premium deep navy/violet/gold OKLCH theme with light/dark mode",
+    "5-minute escalation alarm system for missed reminders and medicines",
+    "Context-aware AI chatbot with 1.5-hour session timeout",
+    "Full admin panel with user management, analytics, and feature toggles"
+  ],
+  "category": "productivity",
+  "tags": [
+    "wellness",
+    "reminders",
+    "productivity",
+    "habits",
+    "ai-chatbot",
+    "admin-panel",
+    "dark-mode"
+  ],
+  "last_updated": "2026-04-15T09:36:49.833Z"
+}
